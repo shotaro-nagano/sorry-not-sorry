@@ -1,0 +1,8 @@
+[
+  { "id": "rookie",      "name": "クレーマー見習い", "description": "規定の手続きに則り、謝罪を一件取得いたしました。実績として記録します。", "maxTurns": null },
+  { "id": "applicant",   "name": "苦情申請者(承認済)", "description": "所定の様式を満たすクレームでした。次回以降のお手本とさせていただきます。", "maxTurns": 9 },
+  { "id": "second_dan",  "name": "クレーマー二段", "description": "そこそこの手際。担当部署にて手強い案件として申し送りいたします。", "maxTurns": 7 },
+  { "id": "supervisor",  "name": "上長を出させた人", "description": "現場では手に負えず、責任者対応となりました。たいへん遺憾でございます。", "maxTurns": 6 },
+  { "id": "debate_king", "name": "論破王", "description": "弊社AIが言葉を失いました。本件はFAQに掲載できません。", "maxTurns": 5 },
+  { "id": "god",         "name": "謝罪の神", "description": "光の速さで謝罪を引き出されました。前例なき事態として永久保存いたします。", "maxTurns": 4 }
+]

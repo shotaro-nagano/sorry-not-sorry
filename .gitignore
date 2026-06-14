@@ -1,0 +1,51 @@
+# ── macOS ──
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+
+# ── Xcode (user-specific & generated) ──
+xcuserdata/
+*.xcuserstate
+*.xcuserdatad/
+*.xcscmblueprint
+*.xccheckout
+
+# ── Xcode build output ──
+build/
+DerivedData/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# ── XcodeGen output ──
+# プロジェクトは project.yml から生成するため、生成物は追跡しない。
+# (project.yml 自体は追跡する = 下の否定パターンは不要。明示的に残すため記載)
+*.xcodeproj
+*.xcworkspace
+
+# ── Swift Package Manager ──
+.build/
+.swiftpm/
+Packages/
+Package.resolved
+
+# ── CocoaPods / Carthage (将来用) ──
+Pods/
+Carthage/Build/
+
+# ── Fastlane (将来用) ──
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# ── Node / Playwright (Web版プロトのテスト用ツール) ──
+node_modules/
+.test-shots/
+npm-debug.log*
+
+# ── プロジェクト定義は必ず追跡する ──
+!project.yml

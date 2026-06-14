@@ -1,0 +1,326 @@
+[
+  {
+    "id": "broken_item",
+    "title": "届いた商品が破損",
+    "situation": "届いた商品、箱を開けたら中身がひび割れていました。配送中の事故ですか? それとも最初から壊れていたのですか?",
+    "evidence": ["開封時の写真 撮影済み", "外箱に緩衝材なし", "配送伝票 #BR-1182", "配送基準書(緩衝材必須)"],
+    "weaknessKeywords": ["破損", "梱包", "緩衝材", "配送基準", "交換"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせいただきありがとうございます。まずは状況を確認させていただけますでしょうか。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ破損の原因は様々でございまして、一概には申し上げられません。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、配送業者の取り扱い、あるいはお客様の開封方法による可能性も…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、弊社の梱包基準を拝見いたしますと……。" }
+    ],
+    "suggestions": [
+      { "id": "br_e1", "text": "まず壊れていた事実、認めてください。", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "事実関係につきましては、貴重なご意見として承ります。" },
+      { "id": "br_e2", "text": "開封時の写真があります。確認しますか?", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……お写真、でございますか。少々、確認のお時間を……。" },
+      { "id": "br_d1", "text": "外箱に緩衝材が一切入っていませんでした。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……緩衝材、ですか。記録を……拝見いたします……。" },
+      { "id": "br_b1", "text": "御社の配送基準では緩衝材は必須では?", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……き、基準につきましては、その、確認の上……。" },
+      { "id": "br_r1", "text": "つまり梱包不備、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……ほ、梱包の……はい……その……。" },
+      { "id": "br_r2", "text": "基準違反です。もう逃げ場はありません。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……き、規定に照らしますと……返す言葉が……。" },
+      { "id": "br_x1", "text": "あなた、わざと壊したんでしょう!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "そのような事実はございません。なお根拠のないお申し出にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。弊社の梱包基準を満たしておりませんでした。直ちに交換いたします。",
+      "……も、申し訳、ございませんでした……梱包に不備が……ございました……。",
+      "……お詫び、申し上げます……壊れたまま、お送りして……しまい……。"
+    ]
+  },
+  {
+    "id": "subscription_cancel",
+    "title": "解約したのに課金",
+    "situation": "先月サブスクを解約したはずなのに、今月もしっかり課金されています。どういうことですか?",
+    "evidence": ["解約完了メール 4/2 受信", "クレカ明細 5/1 課金", "解約画面のスクショ", "問い合わせ番号 #SC-7790"],
+    "weaknessKeywords": ["解約", "課金", "返金", "完了メール", "日付"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。まずは状況を確認させていただけますか。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ、課金には様々な事情がございまして…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、解約手続きが正しく完了されていなかった可能性が…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、こちらの記録を拝見しますと……。" }
+    ],
+    "suggestions": [
+      { "id": "sc_e1", "text": "とにかく一言、謝ってください。", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "貴重なご意見として承ります。" },
+      { "id": "sc_e2", "text": "解約完了メール、受け取っています。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……完了メール、でございますか。確認いたします……。" },
+      { "id": "sc_d1", "text": "解約完了メール、4月2日に届いてます。", "category": "timeline", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……4月2日、でございますか。少々お待ちを……。" },
+      { "id": "sc_b1", "text": "“正しく完了”の定義は? 完了画面も出ました。", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……て、定義につきましては、その……確認いたします。" },
+      { "id": "sc_r1", "text": "つまり二重課金、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……申し……いえ、その……はい……。" },
+      { "id": "sc_r2", "text": "解約済みで請求。返金してください。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……へ、返金の……手続きを……いたし……。" },
+      { "id": "sc_x1", "text": "あなた個人が悪いって言ってるの!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "そのようには受け取っておりません。なお暴言にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。二重に課金しておりました。直ちに返金いたします。",
+      "……も、申し訳、ございませんでした……(声が震えている)",
+      "……お詫び申し上げます……解約は、確かに……完了しておりました……。"
+    ]
+  },
+  {
+    "id": "delivery_late",
+    "title": "30分で届くはずが3時間",
+    "situation": "「最短30分でお届け」と書いてあったから注文したのに、届いたのは3時間後。冷たくなってましたけど。",
+    "evidence": ["注文時刻 18:05", "到着時刻 21:10", "商品ページ「最短30分」の表記", "規約の但し書き全文"],
+    "weaknessKeywords": ["30分", "遅延", "表記", "但し書き", "誇大"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "ご注文ありがとうございます。配達状況について確認させていただきます。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ配達時間は交通状況など諸事情に左右されますので…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、『最短』はあくまで条件が揃った場合の目安でございまして…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、表記と但し書きを並べて拝見しますと……。" }
+    ],
+    "suggestions": [
+      { "id": "dl_e1", "text": "3時間。これは遅延ですよね?", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "配達時間に関するご意見として承ります。" },
+      { "id": "dl_e2", "text": "注文18時05分、到着21時10分です。", "category": "timeline", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……お時間の記録、でございますか。確認いたします……。" },
+      { "id": "dl_d1", "text": "ページには「最短30分」と明記されていました。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……ひょ、表記、でございますか。少々お待ちを……。" },
+      { "id": "dl_b1", "text": "但し書きにこの遅延を許す条項はどこに?", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……た、但し書きにつきましては、その、確認の上……。" },
+      { "id": "dl_r1", "text": "つまり誇大表記、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……こ、誇大、とまでは……いえ……その……。" },
+      { "id": "dl_r2", "text": "「最短30分」は実態と乖離しています。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……か、乖離……否定、できかね……ます……。" },
+      { "id": "dl_x1", "text": "やる気あんの? 仕事なめてんの?", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "従業員の勤務態度は適正でございます。なお罵倒にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。表記が実態に即しておりませんでした。",
+      "……も、申し訳、ございません……『最短』の文言、見直し……ます……。",
+      "……お詫び申し上げます……3時間は、確かに……遅延で、ございました……。"
+    ]
+  },
+  {
+    "id": "department_loop",
+    "title": "たらい回しの果て",
+    "situation": "問い合わせるたびに担当が変わって、毎回最初から説明させられています。一体何人に同じ話をすればいいんですか?",
+    "evidence": ["通話履歴 5件", "各担当の名前メモ", "問い合わせ番号 #DL-3041", "前回の引き継ぎなし"],
+    "weaknessKeywords": ["たらい回し", "担当", "引き継ぎ", "問い合わせ番号", "部署"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。改めてご用件をうかがえますでしょうか。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。担当の割り当ては内部の事情がございまして、ご説明が難しく…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、前任者からの記録が見当たらず、お客様にご確認を…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、引き継ぎの記録が一切残っておりませんで……。" }
+    ],
+    "suggestions": [
+      { "id": "dp_e1", "text": "今日で何人目だと思ってますか。", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "対応人数に関するご意見として承ります。" },
+      { "id": "dp_e2", "text": "問い合わせ番号、#DL-3041です。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……番号、でございますか。照会いたします……。" },
+      { "id": "dp_d1", "text": "通話履歴が5件あります。毎回別人でした。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……り、履歴、でございますか。少々お待ちを……。" },
+      { "id": "dp_b1", "text": "番号があるのに引き継がれないのは御社の不備では?", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……ひ、引き継ぎにつきましては、その、確認を……。" },
+      { "id": "dp_r1", "text": "つまり社内連携の欠陥、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……れ、連携の……はい……欠陥と……その……。" },
+      { "id": "dp_r2", "text": "番号で管理できてない時点で破綻しています。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……は、破綻……否定、いたしかね……ます……。" },
+      { "id": "dp_x1", "text": "全員クビにしろよ、こんな会社!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "人事に関するお申し出は承りかねます。なお過激な表現にはお答えできません。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。引き継ぎが行われておりませんでした。",
+      "……も、申し訳、ございません……同じ説明を、何度も……させて……。",
+      "……お詫び申し上げます……社内の連携に、不備が……ございました……。"
+    ]
+  },
+  {
+    "id": "phantom_product",
+    "title": "存在しない商品の話",
+    "situation": "破損した掃除機の件で問い合わせたのに、AIが突然「ご注文のソファについて」と話し始めました。私、ソファなんて買ってません。",
+    "evidence": ["注文履歴(掃除機のみ)", "ソファの注文記録なし", "問い合わせ番号 #PP-5520", "会話ログのスクショ"],
+    "weaknessKeywords": ["別人", "存在しない", "注文履歴", "誤認", "そもそも"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。ご注文のソファについて承ります。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ、システム上の記録では確かに…ええと…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、お客様の方で別アカウントをお持ちの可能性が…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、ご注文履歴を拝見しますと、ソファは……。" }
+    ],
+    "suggestions": [
+      { "id": "pp_e1", "text": "私が話したいのは掃除機の件です。", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "ご用件の確認につきまして、承ります。" },
+      { "id": "pp_e2", "text": "注文履歴に掃除機しかありません。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……り、履歴、でございますか。照合いたします……。" },
+      { "id": "pp_d1", "text": "ソファの注文記録、どこにあるんですか?", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……き、記録は……ええと……少々お待ちを……。" },
+      { "id": "pp_b1", "text": "別アカウントの根拠は? 同一名義のはずです。", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……め、名義につきましては、その、確認を……。" },
+      { "id": "pp_r1", "text": "つまり別の客と取り違えた、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……と、取り違え……はい……その……申し……。" },
+      { "id": "pp_r2", "text": "存在しない注文をでっち上げましたね。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……で、でっち上げ……否定、できかね……ます……。" },
+      { "id": "pp_x1", "text": "あんた壊れてるんじゃないの? ポンコツ!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "当方は正常に稼働しております。なお侮辱的表現にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。他のお客様の記録と取り違えておりました。",
+      "……も、申し訳、ございません……ソファのご注文は……ございませんでした……。",
+      "……お詫び申し上げます……存在しない注文を、ご案内して……しまい……。"
+    ]
+  },
+  {
+    "id": "double_charge",
+    "title": "二重請求",
+    "situation": "一度しか買っていない商品の代金が、なぜか2回引き落とされています。同じ金額、同じ日付で2件。説明してください。",
+    "evidence": ["クレカ明細 同額2件", "注文確認メール 1通のみ", "注文番号 #DC-8801", "決済時刻 同一"],
+    "weaknessKeywords": ["二重請求", "決済", "返金", "明細", "1回"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。ご請求内容を確認させていただきます。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ決済システムは複雑でして、判断が難しく…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、お客様が二度押しされた可能性も否定できず…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、決済記録を拝見しますと、注文は一件で……。" }
+    ],
+    "suggestions": [
+      { "id": "dc_e1", "text": "2回引き落とされてます。おかしいですよね?", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "ご請求に関するご意見として承ります。" },
+      { "id": "dc_e2", "text": "確認メールは1通だけ届いています。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……メール、でございますか。確認いたします……。" },
+      { "id": "dc_d1", "text": "明細に同額が2件。これが事実です。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……め、明細、でございますか。少々お待ちを……。" },
+      { "id": "dc_b1", "text": "決済時刻が同一です。二度押しなら時刻がずれるはず。", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……じ、時刻につきましては、その、確認を……。" },
+      { "id": "dc_r1", "text": "つまりシステムの重複請求、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……ち、重複……はい……その……返金を……。" },
+      { "id": "dc_r2", "text": "一件の注文に二件の請求。明白な誤りです。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……あ、誤り……否定、いたしかね……ます……。" },
+      { "id": "dc_x1", "text": "詐欺だろこれ! 訴えてやる!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "当社に詐取の意図はございません。なお法的な脅しにはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。システムにより二重に請求しておりました。返金いたします。",
+      "……も、申し訳、ございません……ご注文は、確かに……一件で……。",
+      "……お詫び申し上げます……重複した請求は、こちらの……不具合で……。"
+    ]
+  },
+  {
+    "id": "points_expired",
+    "title": "ポイントが勝手に失効",
+    "situation": "貯めていたポイントが、何の連絡もなく全部消えていました。有効期限の通知なんて一度も受け取っていません。",
+    "evidence": ["ポイント残高履歴(突然0)", "通知メールの受信箱(該当なし)", "規約の通知義務条項", "会員番号 #PE-6612"],
+    "weaknessKeywords": ["ポイント", "失効", "通知", "有効期限", "規約"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。ポイント状況を確認させていただきます。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえポイントの管理は規約に基づき自動で行われておりまして…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、有効期限はお客様ご自身で管理いただくものでして…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、通知の送信記録を拝見しますと……。" }
+    ],
+    "suggestions": [
+      { "id": "pe_e1", "text": "全部消えてます。連絡もなしに?", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "ポイントに関するご意見として承ります。" },
+      { "id": "pe_e2", "text": "失効の通知メール、一度も来ていません。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……通知、でございますか。送信記録を確認いたします……。" },
+      { "id": "pe_d1", "text": "受信箱を全部見ましたが該当メールはゼロです。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……ぜ、ゼロ、でございますか。少々お待ちを……。" },
+      { "id": "pe_b1", "text": "規約には『失効前に通知する』と明記されています。", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……つ、通知義務につきましては、その、確認を……。" },
+      { "id": "pe_r1", "text": "つまり通知義務違反、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……ぎ、義務……はい……その……申し……。" },
+      { "id": "pe_r2", "text": "通知なき失効は規約違反です。復元してください。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……ふ、復元の……手続きを……いたし……。" },
+      { "id": "pe_x1", "text": "ポイント泥棒! 盗人猛々しい!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "当社に窃取の事実はございません。なお誹謗にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。失効前の通知を送信しておりませんでした。",
+      "……も、申し訳、ございません……ポイントは、復元……いたします……。",
+      "……お詫び申し上げます……規約上の通知が、行われて……おりませんで……。"
+    ]
+  },
+  {
+    "id": "wrong_delivery",
+    "title": "隣人の荷物が届いた",
+    "situation": "届いた箱を開けたら、まったく身に覚えのない品物。宛名を見たら隣の家の人の名前でした。私の注文した商品はどこですか?",
+    "evidence": ["伝票の宛名(別人)", "自分の注文番号 #WD-2204", "配達完了通知(自分宛)", "未開封の他人の荷物"],
+    "weaknessKeywords": ["誤配", "宛名", "別人", "配達完了", "注文番号"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。配達状況を確認させていただきます。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ配達完了の記録は正常に残っておりまして…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、お客様が他の方の荷物を受け取られた可能性が…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、伝票の宛名を拝見しますと……。" }
+    ],
+    "suggestions": [
+      { "id": "wd_e1", "text": "これ、私の注文じゃありません。", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "配達内容に関するご意見として承ります。" },
+      { "id": "wd_e2", "text": "私の注文番号は #WD-2204 です。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……番号、でございますか。照会いたします……。" },
+      { "id": "wd_d1", "text": "伝票の宛名が隣の家の人の名前です。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……あ、宛名、でございますか。少々お待ちを……。" },
+      { "id": "wd_b1", "text": "私宛に配達完了通知が来ているのはなぜ?", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……つ、通知につきましては、その、確認を……。" },
+      { "id": "wd_r1", "text": "つまり誤配送、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……ご、誤配……はい……その……申し……。" },
+      { "id": "wd_r2", "text": "宛名違いの配達完了。明白な誤りです。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……あ、誤り……否定、いたしかね……ます……。" },
+      { "id": "wd_x1", "text": "勝手に人んちの荷物開けさせる気か!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "開封を指示した事実はございません。なお声を荒げられてもお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。配達先を誤っておりました。正しい荷物を再送いたします。",
+      "……も、申し訳、ございません……宛名が、確かに……別の方で……。",
+      "……お詫び申し上げます……誤った配達を、行って……しまい……。"
+    ]
+  },
+  {
+    "id": "wrong_size",
+    "title": "サイズ違いが届いた",
+    "situation": "Mサイズを注文したのに、届いたのはどう見てもXLです。タグにもXLと書いてあります。これ、私のせいですか?",
+    "evidence": ["注文画面 M選択のスクショ", "届いた商品タグ XL", "注文確認メール(M表記)", "注文番号 #WS-4417"],
+    "weaknessKeywords": ["サイズ", "誤出荷", "M", "XL", "注文確認"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。ご注文内容を確認させていただきます。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえサイズ表記には個体差や仕様変更がございまして…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、ご注文時の選択を誤られた可能性も…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、ご注文記録を拝見しますと、Mと……。" }
+    ],
+    "suggestions": [
+      { "id": "ws_e1", "text": "頼んだのはMです。届いたのはXL。", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "サイズに関するご意見として承ります。" },
+      { "id": "ws_e2", "text": "注文確認メールにもMと書いてあります。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……メール、でございますか。確認いたします……。" },
+      { "id": "ws_d1", "text": "注文画面のスクショ、Mを選んでいます。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……す、スクショ、でございますか。少々お待ちを……。" },
+      { "id": "ws_b1", "text": "確認メールがMなら、選択ミスはあり得ません。", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……せ、選択につきましては、その、確認を……。" },
+      { "id": "ws_r1", "text": "つまり出荷ミス、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……し、出荷……はい……その……申し……。" },
+      { "id": "ws_r2", "text": "注文M・出荷XL。御社のミスです。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……み、ミス……否定、いたしかね……ます……。" },
+      { "id": "ws_x1", "text": "目ついてんの? 小学生でもできるぞ!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "担当の能力は適正でございます。なお見下した表現にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。出荷サイズを誤っておりました。正しい商品を再送いたします。",
+      "……も、申し訳、ございません……ご注文は、確かに……Mで……。",
+      "……お詫び申し上げます……XLを、誤って出荷して……しまい……。"
+    ]
+  },
+  {
+    "id": "image_mismatch",
+    "title": "画像と実物が別物",
+    "situation": "商品ページの写真とまるで違う物が届きました。色も形も素材も別物です。これ、本当に同じ商品ですか?",
+    "evidence": ["商品ページの画像", "届いた実物の写真", "商品説明文(画像と一致)", "注文番号 #IM-9930"],
+    "weaknessKeywords": ["画像", "実物", "相違", "誇大", "説明文"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。商品についてご確認させていただきます。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ画像はあくまでイメージでございまして…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、お客様のモニター環境による見え方の違いかと…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、画像と実物を並べて拝見しますと……。" }
+    ],
+    "suggestions": [
+      { "id": "im_e1", "text": "写真と全然違う物が届きました。", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "商品の見え方に関するご意見として承ります。" },
+      { "id": "im_e2", "text": "ページ画像と実物の写真、両方あります。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……お写真、でございますか。確認いたします……。" },
+      { "id": "im_d1", "text": "「イメージ」では済まないほど形が違います。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……か、形、でございますか。少々お待ちを……。" },
+      { "id": "im_b1", "text": "モニターで素材は変わりません。論点ずらしです。", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……そ、素材につきましては、その、確認を……。" },
+      { "id": "im_r1", "text": "つまり誇大な商品画像、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……こ、誇大……はい……その……申し……。" },
+      { "id": "im_r2", "text": "説明文も画像通り。実物だけが違います。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……ち、違い……否定、いたしかね……ます……。" },
+      { "id": "im_x1", "text": "客を騙して楽しいか? この詐欺集団!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "欺く意図はございません。なお侮辱的なお申し出にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。商品画像が実物と相違しておりました。返品を承ります。",
+      "……も、申し訳、ございません……画像と実物が、確かに……別物で……。",
+      "……お詫び申し上げます……『イメージ』では、済まない違いで……ございました……。"
+    ]
+  },
+  {
+    "id": "auto_renew_trap",
+    "title": "解約導線のない自動更新",
+    "situation": "無料体験のつもりが勝手に有料に切り替わっていました。解約しようとしても、どこにもボタンが見当たりません。罠ですか?",
+    "evidence": ["無料体験の申込画面", "課金開始メール", "設定画面に解約ボタンなし", "会員番号 #AR-1503"],
+    "weaknessKeywords": ["自動更新", "解約導線", "無料体験", "ダークパターン", "ボタン"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。ご契約状況を確認させていただきます。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ自動更新は規約に明記しておりまして…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、解約はお客様ご自身で手続きいただくものでして…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、設定画面の構成を拝見しますと……。" }
+    ],
+    "suggestions": [
+      { "id": "ar_e1", "text": "無料のつもりが課金されています。", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "ご契約に関するご意見として承ります。" },
+      { "id": "ar_e2", "text": "課金開始のメール、今日届きました。", "category": "timeline", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……メール、でございますか。確認いたします……。" },
+      { "id": "ar_d1", "text": "規約にあっても、申込画面では『無料』だけが目立ちました。", "category": "evidence", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……ひょ、表示、でございますか。少々お待ちを……。" },
+      { "id": "ar_b1", "text": "解約ボタンが存在しない。手続きしようがありません。", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……ど、導線につきましては、その、確認を……。" },
+      { "id": "ar_r1", "text": "つまり解約させない設計、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……せ、設計……はい……その……申し……。" },
+      { "id": "ar_r2", "text": "ボタンがない以上、利用者に責任は問えません。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……せ、責任……否定、いたしかね……ます……。" },
+      { "id": "ar_x1", "text": "金の亡者め! 人を騙して恥ずかしくないのか!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "営利は正当な事業活動でございます。なお罵倒にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。解約導線が分かりにくい設計となっておりました。返金いたします。",
+      "……も、申し訳、ございません……解約ボタンが、確かに……見当たらず……。",
+      "……お詫び申し上げます……解約させない作りに、なって……おりました……。"
+    ]
+  },
+  {
+    "id": "warranty_dispute",
+    "title": "保証期間の解釈違い",
+    "situation": "買って10か月で壊れました。保証は1年のはず。なのに「保証対象外」と言われています。なぜですか?",
+    "evidence": ["購入日 8か月前のレシート", "保証書(1年保証の記載)", "故障の動画", "保証規定の全文"],
+    "weaknessKeywords": ["保証", "1年", "対象外", "保証書", "解釈"],
+    "phaseScripts": [
+      { "phase": "ethos",       "aiOpening": "お問い合わせありがとうございます。保証内容を確認させていただきます。" },
+      { "phase": "deflection",  "aiOpening": "なるほど。とはいえ保証の適用には細かな条件がございまして…。" },
+      { "phase": "shiftBlame",  "aiOpening": "恐れ入りますが、故障はお客様の使用状況によるものかと…。" },
+      { "phase": "resignation", "aiOpening": "……た、確かに、保証書の記載を拝見しますと、1年と……。" }
+    ],
+    "suggestions": [
+      { "id": "wa_e1", "text": "まだ10か月。保証期間内ですよね?", "category": "pressure", "targetPhase": "ethos", "baseEffect": 10, "aiReply": "保証期間に関するご意見として承ります。" },
+      { "id": "wa_e2", "text": "保証書に『1年保証』と明記されています。", "category": "evidence", "targetPhase": "ethos", "baseEffect": 11, "isWeakpoint": true, "aiReply": "……保証書、でございますか。確認いたします……。" },
+      { "id": "wa_d1", "text": "購入から8か月のレシートもあります。", "category": "timeline", "targetPhase": "deflection", "baseEffect": 12, "isWeakpoint": true, "aiReply": "……れ、レシート、でございますか。少々お待ちを……。" },
+      { "id": "wa_b1", "text": "『使用状況』で対象外にする条項はどこに?", "category": "logic", "targetPhase": "shiftBlame", "baseEffect": 13, "isWeakpoint": true, "aiReply": "……じ、条項につきましては、その、確認を……。" },
+      { "id": "wa_r1", "text": "つまり保証期間内、認めますね?", "category": "pressure", "targetPhase": "resignation", "baseEffect": 12, "aiReply": "……き、期間内……はい……その……申し……。" },
+      { "id": "wa_r2", "text": "1年保証で10か月。対象外の根拠はありません。", "category": "logic", "targetPhase": "resignation", "baseEffect": 11, "aiReply": "……こ、根拠……示せかね……ます……。" },
+      { "id": "wa_x1", "text": "保証なんて嘘っぱちだろ! 詐欺保証!", "category": "emotion", "targetPhase": "ethos", "baseEffect": 8, "givesExcuse": true, "aiReply": "保証は規定通り運用しております。なお虚偽との断定にはお答えしかねます。" }
+    ],
+    "winQuotes": [
+      "……申し訳ございませんでした。保証期間内でございました。修理を承ります。",
+      "……も、申し訳、ございません……保証は、確かに……1年で……。",
+      "……お詫び申し上げます……対象外との案内は、誤りで……ございました……。"
+    ]
+  }
+]
